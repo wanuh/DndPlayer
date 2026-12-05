@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mesa del Dungeon Master</title>
+<meta name="description" content="Tablero de mapa y fichas para Dungeons and Dragons, controlado por el Dungeon Master.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%90%89%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Almendra:wght@400;700&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef0e8;--cd:#fbfbf6;--tx:#1d2a2a;--mu:#5c6b68;--ln:#cdd3c6;--ac:#b4541a;--hd:'Almendra',Georgia,serif;--bd:'Alegreya Sans',system-ui,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#172125;--cd:#1f2d32;--tx:#e8ece2;--mu:#9fb0ab;--ln:#34484e}}
+:root[data-theme="dark"]{--bg:#172125;--cd:#1f2d32;--tx:#e8ece2;--mu:#9fb0ab;--ln:#34484e}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.5 var(--bd)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--cd);z-index:10}
+h1,h2,h3{font-family:var(--hd);font-weight:400;margin:0}
+h3{font-size:22px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--cd);border-bottom:2px solid var(--ac);padding:10px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+header h1,#ti{font:26px var(--hd);flex:1;min-width:180px}
+#ti{width:auto;border-color:transparent;background:transparent}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+#ban{height:150px;background:center/cover;border-bottom:1px solid var(--ln)}
+main{max-width:1000px;margin:0 auto;padding:16px}
+button,.bt{font:inherit;background:var(--cd);color:var(--tx);border:1px solid var(--ln);border-radius:6px;padding:5px 12px;cursor:pointer;text-decoration:none;display:inline-block}
+button:hover,.bt:hover{border-color:var(--ac)}
+button.on,.pri{background:var(--ac);color:#fff;border-color:var(--ac)}
+:is(button,a,input,textarea):focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+input,textarea{font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--ln);border-radius:6px;padding:6px 8px;width:100%}
+input[type=color]{width:56px;padding:2px}
+textarea{min-height:110px;resize:vertical}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.mu{color:var(--mu)}
+.c{background:var(--cd);border:1px solid var(--ln);border-radius:10px;padding:14px;margin-bottom:14px}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.g .c{margin:0}
+.top{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.ph{width:76px;height:96px;flex:none;border-radius:38px 38px 6px 6px;border:3px double var(--ac);background:var(--ln) center/cover;display:grid;place-items:center;font:40px var(--hd)}
+.hp{height:8px;background:var(--ln);border-radius:4px;overflow:hidden;margin:6px 0}
+.hp i{display:block;height:100%;background:var(--ac)}
+.st{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;text-align:center;margin:10px 0}
+.st span{display:flex;flex-direction:column;border:1px solid var(--ln);border-radius:6px;padding:2px}
+.st small{color:var(--mu);font-size:12px}
+.tag{display:inline-block;border:1px solid var(--ln);border-radius:99px;padding:0 10px;margin:0 6px 6px 0;font-size:14px}
+.now{border-left:6px solid var(--ac)}
+.tx{white-space:pre-wrap;max-width:68ch}
+.ini{display:flex;gap:10px;align-items:center;padding:8px 12px;margin-bottom:8px}
+.ini>:nth-child(2){flex:1}
+.act{border-color:var(--ac);box-shadow:0 0 0 2px var(--ac)}
+.ini input{width:64px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.55);display:grid;place-items:center;z-index:20;padding:12px}
+.md{background:var(--cd);border-radius:10px;padding:18px;width:min(560px,100%);max-height:90vh;overflow:auto}
+.md label,.c label{display:block;margin-top:8px;font-size:15px;color:var(--mu)}
+.r3{display:grid;grid-template-columns:repeat(auto-fit,minmax(80px,1fr));gap:8px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+select{font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--ln);border-radius:6px;padding:6px}
+summary{cursor:pointer;font-weight:700;margin:6px 0}.tx b{color:var(--ac)}
+.mp{position:relative;margin:0 auto;border:1px solid var(--ln)}.mp>img{display:block;width:100%}.gr{position:absolute;inset:0;pointer-events:none}
+.tk{position:absolute;border-radius:50%;border:2px solid var(--ac);background:#555 center/cover;display:grid;place-items:center;color:#fff;font:700 1.1em var(--hd);cursor:grab;touch-action:none;user-select:none}
+.tk.ob{border-radius:6px;background-color:#c9992b}.tk.sel{outline:3px solid #fff;box-shadow:0 0 0 5px var(--ac)}.tk.hid{opacity:.45}
+.tb{position:absolute;left:8%;right:8%;bottom:-7px;height:5px;background:#0007;border-radius:3px;overflow:hidden}.tb i{display:block;height:100%;background:#4caf50}
+.tl{position:absolute;top:100%;left:50%;transform:translateX(-50%);font:600 11px var(--bd);background:#000a;color:#fff;padding:0 4px;border-radius:3px;white-space:nowrap;pointer-events:none}
+</style></head>
+<body>
+<header id="hd"></header><div id="ban"></div><main id="m"></main><div id="ed"></div>
+<script>
+const $=s=>document.querySelector(s),AB=['FUE','DES','CON','INT','SAB','CAR'],K='mesa-dm-v1';
+const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,9),mod=v=>(v>=10?'+':'')+Math.floor((v-10)/2),safe=u=>/^https?:\/\//i.test(u||'');
+let S={title:'La Maldición de Valdrigar',dm:true,tab:'grupo',ac:'#b4541a',bg:'',banner:'',pj:[],cur:'s1',ini:[],round:1,turn:0,notes:'',
+story:[{id:'s1',t:'Capítulo 1: La posada del Cuervo',x:'Escribí acá la escena. Marcala como actual y visible para que los jugadores la vean en su pantalla.',vis:true}]};
+try{const r=localStorage.getItem(K);if(r)S={...S,...JSON.parse(r)}}catch(e){}
+let PH='';
+let ERR=0;const save=()=>{try{localStorage.setItem(K,JSON.stringify(S));ERR=0}catch(e){ERR=1}};
+const U=(l,id,k,v)=>{S[l].find(x=>x.id==id)[k]=v;save()};
+const del=(l,id)=>{S[l]=S[l].filter(x=>x.id!=id);S.turn=0;save();render()};
+const go=t=>{S.tab=t;save();render()};
+function arm(b,f){if(b.dataset.a){f();return}b.dataset.a=1;const t=b.textContent;b.textContent='¿Seguro?';setTimeout(()=>{b.dataset.a='';b.textContent=t},3000)}
+function upl(el,max,cb){const f=el.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const k=Math.min(1,max/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.82))};i.src=r.result};r.readAsDataURL(f)}
+const hp=(id,d)=>{const p=S.pj.find(x=>x.id==id);p.hp=Math.max(0,Math.min(p.mx,p.hp+d));save();render()};
+const ihp=(id,d)=>{const e=S.ini.find(x=>x.id==id);e.hp=Math.max(0,e.hp+d);save();render()};
+const addS=()=>{S.story.push({id:uid(),t:'Nueva escena',x:'',vis:false});save();render()};
+const setCur=id=>{S.cur=id;save();render()};
+const vis=id=>{const s=S.story.find(x=>x.id==id);s.vis=!s.vis;save();render()};
+const mv=(i,d)=>{const j=i+d;if(j<0||j>=S.story.length)return;[S.story[i],S.story[j]]=[S.story[j],S.story[i]];save();render()};
+const sortI=()=>{S.ini.sort((a,b)=>b.i-a.i);S.turn=0;save();render()};
+const nextT=()=>{if(!S.ini.length)return;if(++S.turn>=S.ini.length){S.turn=0;S.round++}save();render()};
+function addI(){const n=$('#cn').value.trim();if(!n)return;const h=+$('#ch').value||0;S.ini.push({id:uid(),n,i:+$('#ci').value||0,hp:h,mx:h,m:1});sortI()}
+function addPJ(){S.pj.forEach(p=>{if(!S.ini.some(e=>e.n==p.name))S.ini.push({id:uid(),n:p.name,i:0,hp:p.hp,mx:p.mx,m:0})});save();render()}
+function imp(){try{S={...S,...JSON.parse($('#io').value)};save();render()}catch(e){$('#io').value='Ese texto no es una campaña válida.'}}
+
+const card=p=>{const pc=Math.max(0,Math.min(100,p.hp/(p.mx||1)*100)),dm=S.dm;
+return `<article class="c"><div class="top"><div class="ph" style="${p.ph?`background-image:url(${p.ph})`:''}">${p.ph?'':esc((p.name||'?')[0])}</div><div><h3>${esc(p.name)}</h3><div class="mu">${esc(p.rc)}, nivel ${p.lv}</div><div>CA <b>${p.ca}</b>, velocidad <b>${p.vel}</b></div></div></div>
+<div class="hp"><i style="width:${pc}%;${pc<30?'background:#a8323e':''}"></i></div>
+<div class="row"><b>${p.hp}/${p.mx} PG</b>${dm?[-5,-1,1,5].map(d=>`<button onclick="hp('${p.id}',${d})">${d>0?'+':'−'}${Math.abs(d)}</button>`).join(''):''}</div>
+<div class="st">${p.st.map((v,i)=>`<span><small>${AB[i]}</small><b>${v}</b><small>${mod(v)}</small></span>`).join('')}</div>
+${p.sk?`<p>${p.sk.split(',').map(s=>s.trim()).filter(Boolean).map(s=>`<span class="tag">${esc(s)}</span>`).join('')}</p>`:''}
+${p.nt?`<p class="mu">${esc(p.nt)}</p>`:''}
+${[['ft','Rasgos'],['sp','Conjuros'],['hs','Historia']].filter(x=>p[x[0]]).map(x=>`<details><summary>${x[1]}</summary>${fmt(p[x[0]])}</details>`).join('')}
+<div class="row">${safe(p.url)?`<a class="bt" href="${esc(p.url)}" target="_blank" rel="noopener">Ver ficha en Nivel20</a>`:''}${dm?`<button onclick="edit('${p.id}')">Editar</button>`:''}</div></article>`};
+
+const V={
+grupo:()=>(S.dm?`<p><button class="pri" onclick="edit()">Agregar personaje</button></p>`:'')+(S.pj.length?`<div class="g">${S.pj.map(card).join('')}</div>`:`<p class="mu">Todavía no hay personajes. Agregá el primero con su link de Nivel20, su foto y sus números.</p>`),
+historia:()=>{const dm=S.dm,L=dm?S.story:S.story.filter(s=>s.vis),c=S.story.find(s=>s.id==S.cur&&(dm||s.vis));
+return (c?`<section class="c now"><h2>${esc(c.t)}</h2><div class="tx">${esc(c.x)}</div></section>`:'')+(dm?`<p><button class="pri" onclick="addS()">Nueva escena</button></p>`:'')+
+(L.map((s,i)=>dm?`<section class="c"><input value="${esc(s.t)}" oninput="U('story','${s.id}','t',this.value)" aria-label="Título de la escena"><label>Texto<textarea oninput="U('story','${s.id}','x',this.value)">${esc(s.x)}</textarea></label><div class="row" style="margin-top:8px"><button class="${S.cur==s.id?'on':''}" onclick="setCur('${s.id}')">${S.cur==s.id?'Escena actual':'Marcar como actual'}</button><button onclick="vis('${s.id}')">${s.vis?'Visible para jugadores':'Oculta a jugadores'}</button><button onclick="mv(${i},-1)">Subir</button><button onclick="mv(${i},1)">Bajar</button><button onclick="arm(this,()=>del('story','${s.id}'))">Borrar</button></div></section>`:(s.id==S.cur?'':`<section class="c"><h3>${esc(s.t)}</h3><div class="tx">${esc(s.x)}</div></section>`)).join('')||`<p class="mu">Todavía no hay escenas para mostrar.</p>`)},
+combate:()=>{const dm=S.dm;return (dm?`<div class="c row"><input id="cn" placeholder="Nombre" style="flex:2;width:auto"><input id="ci" type="number" placeholder="Iniciativa" style="flex:1;width:auto"><input id="ch" type="number" placeholder="PG" style="flex:1;width:auto"><button class="pri" onclick="addI()">Agregar enemigo</button><button onclick="addPJ()">Agregar al grupo</button></div><p class="row"><button onclick="sortI()">Ordenar</button><button onclick="nextT()">Siguiente turno</button><button onclick="arm(this,()=>{S.ini=[];S.round=1;S.turn=0;save();render()})">Terminar combate</button></p>`:'')+`<h3>Ronda ${S.round}</h3>`+
+(S.ini.length?S.ini.map((e,i)=>`<div class="c ini ${i==S.turn?'act':''}">${dm?`<input type="number" value="${e.i}" aria-label="Iniciativa" onchange="U('ini','${e.id}','i',+this.value)">`:`<b>${e.i}</b>`}<span>${esc(e.n)}</span>${dm||!e.m?`<span>${e.hp}/${e.mx} PG</span>`:''}${dm?`<button onclick="ihp('${e.id}',-5)">−5</button><button onclick="ihp('${e.id}',-1)">−1</button><button onclick="ihp('${e.id}',1)">+1</button><button onclick="arm(this,()=>del('ini','${e.id}'))">Quitar</button>`:''}</div>`).join(''):`<p class="mu">No hay combate en curso.</p>`)},
+notas:()=>`<div class="c"><h3>Notas del DM</h3><p class="mu">Solo se ven en modo DM.</p><textarea style="min-height:55vh" oninput="S.notes=this.value;save()">${esc(S.notes)}</textarea></div>`,
+ajustes:()=>`<div class="c"><h3>Apariencia</h3><div class="row"><label>Acento <input type="color" value="${S.ac}" oninput="S.ac=this.value;document.documentElement.style.setProperty('--ac',this.value);save()"></label><label>Fondo <input type="color" value="${S.bg||'#172125'}" oninput="S.bg=this.value;document.documentElement.style.setProperty('--bg',this.value);save()"></label><button onclick="S.bg='';save();render()">Quitar fondo propio</button></div>
+<label>Imagen de cabecera <input type="file" accept="image/*" onchange="upl(this,1200,d=>{S.banner=d;save();render()})"></label><p><button onclick="S.banner='';save();render()">Quitar imagen</button></p></div>
+<div class="c"><h3>Guardar o pasar la campaña</h3><p class="mu">Exportá el texto, guardalo donde quieras y pegalo después para importar.</p><div class="row"><button onclick="$('#io').value=JSON.stringify(S)">Exportar</button><button onclick="imp()">Importar</button></div><textarea id="io"></textarea></div>`
+};
+
+S.maps=S.maps||[];let drag=null;
+const fmt=t=>`<div class="tx">${esc(t).replace(/^([^:\n]{1,32}:)/gm,'<b>$1</b>')}</div>`;
+const curMap=()=>S.maps.find(m=>m.id==S.map)||S.maps[0],cH=m=>100*m.w/(m.cols*m.h);
+const mm=(k,v)=>{curMap()[k]=v;save()},mt=(k,v)=>{curMap().tk.find(x=>x.id==S.sel)[k]=v;save()};
+function addMap(el){upl(el,1800,d=>{const i=new Image();i.onload=()=>{const m={id:uid(),n:'Mapa '+(S.maps.length+1),img:d,w:i.width,h:i.height,cols:20,grid:1,gc:'#ffffff',tk:[]};S.maps.push(m);S.map=m.id;save();render()};i.src=d})}
+const delM=()=>{S.maps=S.maps.filter(x=>x.id!=curMap().id);S.map=null;S.sel=null;save();render()};
+const delT=()=>{const m=curMap();m.tk=m.tk.filter(x=>x.id!=S.sel);S.sel=null;save();render()};
+function tkAdd(k,o){const m=curMap();if(!m)return;const t={id:uid(),k,sz:1,x:Math.floor(m.cols/2),y:Math.floor(m.h*m.cols/m.w/2),...o};m.tk.push(t);S.sel=t.id;save();render()}
+const addPJt=()=>{const p=S.pj.find(x=>x.id==$('#tp').value);if(p)tkAdd('pj',{pid:p.id,n:p.name})};
+const addEn=()=>{const h=+$('#eh').value||0;tkAdd('en',{n:$('#en').value.trim()||'Enemigo',hp:h,mx:h,col:$('#ec').value,sz:+$('#es').value})};
+const addOb=()=>tkAdd('ob',{n:$('#on').value.trim()||'Objeto'});
+const tkHp=d=>{const t=curMap().tk.find(x=>x.id==S.sel);if(t.k=='pj')return hp(t.pid,d);t.hp=Math.max(0,Math.min(t.mx,t.hp+d));save();render()};
+const tok=(m,t)=>{const p=t.k=='pj'&&S.pj.find(x=>x.id==t.pid),dm=S.dm;if(t.hid&&!dm)return'';
+ const v=p?p.hp:t.hp,x=p?p.mx:t.mx,z=t.sz||1,bg=p&&p.ph?`background-image:url(${p.ph})`:t.k=='en'?`background-color:${t.col}`:'';
+ return `<div class="tk ${t.k}${S.sel==t.id?' sel':''}${t.hid?' hid':''}" data-id="${t.id}" style="left:${t.x*100/m.cols}%;top:${t.y*cH(m)}%;width:${z*100/m.cols}%;height:${z*cH(m)}%;${bg}">${p&&p.ph?'':esc((t.n||'?')[0])}${t.k!='ob'&&x&&(dm||t.k=='pj')?`<i class="tb"><i style="width:${Math.min(100,v/x*100)}%"></i></i>`:''}<span class="tl">${esc(t.n)}</span></div>`};
+V.mapa=()=>{const dm=S.dm,m=curMap(),up=`<label>Subir mapa, PNG o JPG<input type="file" accept="image/png,image/jpeg" onchange="addMap(this)"></label>`;
+ if(!m)return dm?`<div class="c"><h3>Mapa</h3><p class="mu">Subí la imagen de tu mapa para empezar.</p>${up}</div>`:`<p class="mu">El DM todavía no subió un mapa.</p>`;
+ const sel=m.tk.find(t=>t.id==S.sel),gc=m.gc||'#ffffff';
+ const bar=dm&&sel?`<div class="c row"><input value="${esc(sel.n)}" style="width:160px" oninput="mt('n',this.value)" aria-label="Nombre"><span class="mu">${{pj:'Personaje',en:'Enemigo',ob:'Objeto'}[sel.k]}</span>${sel.k!='ob'?[-5,-1,1,5].map(d=>`<button onclick="tkHp(${d})">${d>0?'+':'−'}${Math.abs(d)}</button>`).join(''):''}<select aria-label="Tamaño" onchange="mt('sz',+this.value);render()">${[1,2,3].map(n=>`<option value="${n}"${sel.sz==n?' selected':''}>${n}x${n}</option>`).join('')}</select><button onclick="mt('hid',!sel.hid);render()">${sel.hid?'Mostrar a jugadores':'Ocultar a jugadores'}</button><button onclick="arm(this,delT)">Quitar</button></div>`:'';
+ const map=`<div class="mp" style="width:min(100%,calc((100vh - 130px)*${m.w/m.h}))"><img src="${m.img}" alt="Mapa" draggable="false">${m.grid?`<div class="gr" style="opacity:.45;background-image:linear-gradient(to right,${gc} 1px,transparent 1px),linear-gradient(to bottom,${gc} 1px,transparent 1px);background-size:${100/m.cols}% ${cH(m)}%"></div>`:''}${m.tk.map(t=>tok(m,t)).join('')}</div>`;
+ const pan=dm?`<div class="c" style="margin-top:14px"><div class="row"><select aria-label="Mapa" onchange="S.map=this.value;S.sel=null;save();render()">${S.maps.map(x=>`<option value="${x.id}"${x.id==m.id?' selected':''}>${esc(x.n)}</option>`).join('')}</select><input value="${esc(m.n)}" style="width:150px" oninput="mm('n',this.value)" aria-label="Nombre del mapa"><label>Columnas <input type="number" min="5" max="80" value="${m.cols}" style="width:70px" onchange="mm('cols',Math.max(5,+this.value||20));render()"></label><label><input type="checkbox" style="width:auto"${m.grid?' checked':''} onchange="mm('grid',this.checked?1:0);render()"> Cuadrícula</label><input type="color" value="${gc}" onchange="mm('gc',this.value);render()" aria-label="Color de la cuadrícula"><button onclick="arm(this,delM)">Borrar mapa</button></div>${up}</div>
+<div class="c"><h3>Agregar al mapa</h3><div class="row"><select id="tp" aria-label="Personaje">${S.pj.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('')}</select><button onclick="addPJt()">Poner personaje</button></div><div class="row" style="margin-top:8px"><input id="en" placeholder="Enemigo" style="width:140px"><input id="eh" type="number" placeholder="PG" style="width:80px"><input id="ec" type="color" value="#a8323e" aria-label="Color"><select id="es" aria-label="Tamaño"><option value="1">1x1</option><option value="2">2x2</option><option value="3">3x3</option></select><button class="pri" onclick="addEn()">Agregar enemigo</button></div><div class="row" style="margin-top:8px"><input id="on" placeholder="Objeto, cofre, trampa…" style="width:220px"><button class="pri" onclick="addOb()">Agregar objeto</button></div></div>`:'';
+ return bar+map+pan};
+$('#m').addEventListener('pointerdown',e=>{const k=e.target.closest('.tk');if(!k||!S.dm)return;const m=curMap(),t=m.tk.find(x=>x.id==k.dataset.id);drag={k,t,m,r:k.parentElement.getBoundingClientRect()};k.setPointerCapture(e.pointerId);S.sel=t.id;e.preventDefault()});
+$('#m').addEventListener('pointermove',e=>{if(!drag)return;const{k,t,m,r}=drag,cs=r.width/m.cols,rows=Math.floor(m.h*m.cols/m.w),z=t.sz||1;
+ t.x=Math.max(0,Math.min(m.cols-z,Math.floor((e.clientX-r.left)/cs)-Math.floor(z/2)));t.y=Math.max(0,Math.min(rows-z,Math.floor((e.clientY-r.top)/cs)-Math.floor(z/2)));
+ k.style.left=t.x*100/m.cols+'%';k.style.top=t.y*cH(m)+'%'});
+const end=()=>{if(!drag)return;drag=null;save();render()};
+$('#m').addEventListener('pointerup',end);$('#m').addEventListener('pointercancel',end);
+function render(){
+ const R=document.documentElement.style,dm=S.dm;R.setProperty('--ac',S.ac);S.bg?R.setProperty('--bg',S.bg):R.removeProperty('--bg');
+ const T=[['grupo','Grupo'],['mapa','Mapa']].concat(dm?[['notas','Notas del DM'],['ajustes','Ajustes']]:[]);
+ if(!T.some(t=>t[0]==S.tab))S.tab='grupo';
+ $('#ban').style.cssText=S.banner?`display:block;background-image:url(${S.banner})`:'display:none';
+ $('#hd').innerHTML=(dm?`<input id="ti" value="${esc(S.title)}" oninput="S.title=this.value;save()" aria-label="Título de la campaña">`:`<h1>${esc(S.title)}</h1>`)+`<nav>${T.map(t=>`<button class="${S.tab==t[0]?'on':''}" onclick="go('${t[0]}')">${t[1]}</button>`).join('')}</nav>${ERR?'<span class="mu">Sin espacio para guardar. Exportá la campaña o usá mapas más livianos.</span>':''}<button onclick="S.dm=!S.dm;save();render()">${dm?'Vista de jugadores':'Volver a modo DM'}</button>`;
+ $('#m').innerHTML=V[S.tab]();$('#m').style.maxWidth=S.tab=='mapa'?'none':'';
+}
+function edit(id){
+ const p=S.pj.find(x=>x.id==id)||{id:uid(),name:'',rc:'',lv:1,hp:10,mx:10,ca:10,vel:30,st:[10,10,10,10,10,10],sk:'',nt:'',ft:'',sp:'',hs:'',url:'',ph:'',n:1};PH=p.ph;
+ const f=(k,l,t='text')=>`<label>${l}<input id="f${k}" type="${t}" value="${esc(p[k])}"></label>`;
+ $('#ed').innerHTML=`<div class="ov"><div class="md"><h2>${p.n?'Nuevo personaje':esc(p.name)}</h2>${f('url','Link del perfil en Nivel20')}${window.claude?`<label>Texto de la ficha: en la página del personaje en Nivel20 seleccioná todo, copiá y pegá acá<textarea id="fraw"></textarea></label><label>O subí el PDF, capturas o fotos de la ficha: PDF, JPG o PNG (podés elegir varios)<input id="fimg" type="file" accept="application/pdf,image/jpeg,image/png" multiple></label><div class="row" style="margin-top:8px"><button id="aib" onclick="fill()">Completar con Claude</button><span id="ais" class="mu"></span></div>`:''}${f('name','Nombre')}${f('rc','Raza y clase')}
+<div class="r3">${f('lv','Nivel','number')}${f('hp','PG actuales','number')}${f('mx','PG máximos','number')}${f('ca','CA','number')}${f('vel','Velocidad','number')}</div>
+<div class="r3">${AB.map((a,i)=>`<label>${a}<input id="s${i}" type="number" value="${p.st[i]}"></label>`).join('')}</div>
+<label>Habilidades y rasgos, separados por coma<textarea id="fsk">${esc(p.sk)}</textarea></label><label>Notas<textarea id="fnt">${esc(p.nt)}</textarea></label><label>Rasgos<textarea id="fft">${esc(p.ft)}</textarea></label><label>Conjuros<textarea id="fsp">${esc(p.sp)}</textarea></label><label>Historia y personalidad<textarea id="fhs">${esc(p.hs)}</textarea></label>
+<label>Foto<input type="file" accept="image/*" onchange="upl(this,300,d=>{PH=d})"></label>
+<div class="row" style="margin-top:14px"><button class="pri" onclick="savePJ('${p.id}')">Guardar</button><button onclick="$('#ed').innerHTML=''">Cancelar</button>${p.n?'':`<button onclick="arm(this,()=>{del('pj','${p.id}');$('#ed').innerHTML=''})">Borrar</button>`}</div></div></div>`}
+function savePJ(id){const g=k=>$('#f'+k).value;let p=S.pj.find(x=>x.id==id);if(!p){p={id};S.pj.push(p)}
+ Object.assign(p,{url:g('url').trim(),name:g('name')||'Sin nombre',rc:g('rc'),sk:g('sk'),nt:g('nt'),ft:g('ft'),sp:g('sp'),hs:g('hs'),ph:PH||'',st:AB.map((_,i)=>+$('#s'+i).value||10)});
+ ['lv','hp','mx','ca','vel'].forEach(k=>p[k]=+g(k)||0);save();$('#ed').innerHTML='';render()}
+const PR='Extraé los datos de esta ficha de personaje de D&D 5e de Nivel20 y respondé solo con un JSON con estas claves: name, rc (especie y clase sin el nivel, por ejemplo Humano, Druida Salvaje), lv (nivel total, número), hp y mx (los puntos de golpe máximos, número), ca (número), vel (número), st (arreglo de 6 números: fuerza, destreza, constitución, inteligencia, sabiduría, carisma), sk (habilidades con competencia y su bonificador, separadas por coma), ft (rasgos, dotes y competencias, una por línea, solo los nombres), sp (conjuros agrupados por nivel, una línea por nivel, solo los nombres), hs (personalidad, ideales, vínculos, defectos, apariencia e historia, fieles al texto). Ficha:\n\n';
+async function pdfs(files){const o={txt:'',imgs:[]};
+ try{pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  for(const f of files){const doc=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise;let t='';
+   for(let i=1;i<=doc.numPages;i++){const c=await(await doc.getPage(i)).getTextContent();t+=c.items.map(x=>x.str+(x.hasEOL?'\n':' ')).join('')+'\n'}
+   if(t.replace(/\s/g,'').length>200)o.txt+=t+'\n';
+   else for(let i=1;i<=Math.min(doc.numPages,6);i++){const pg=await doc.getPage(i),vp=pg.getViewport({scale:1.5}),cv=document.createElement('canvas');cv.width=vp.width;cv.height=vp.height;await pg.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise;o.imgs.push(await new Promise(r=>cv.toBlob(r,'image/jpeg',.85)))}}
+ }catch(e){throw{code:'nopdf'}}
+ return o}
+async function fill(){const t=$('#fraw').value.trim(),b=$('#aib'),s=$('#ais');const all=[...$('#fimg').files],fs=all.filter(f=>f.type!='application/pdf'),pf=all.filter(f=>f.type=='application/pdf');if(!t&&!all.length)return;b.disabled=true;s.textContent='Leyendo la ficha…';
+ try{const sm=await claude.use('sample');if(!sm)throw 0;let tx=t;if(pf.length){const r=await pdfs(pf);tx+='\n'+r.txt;fs.push(...r.imgs)}const d=await sm.json(PR+(tx.trim()||'La ficha está en las imágenes adjuntas.'),fs.length?{images:fs}:{});
+  ['name','rc','lv','hp','mx','ca','vel','sk','ft','sp','hs'].forEach(k=>{if(d[k]!=null)$('#f'+k).value=d[k]});
+  (d.st||[]).slice(0,6).forEach((v,i)=>$('#s'+i).value=v);s.textContent='Listo. Revisá los datos y agregá la foto.'}
+ catch(e){s.textContent=e&&e.code=='nopdf'?'No pude abrir el PDF. Probá con una captura o pegá el texto de la ficha.':e&&e.code=='image_rejected'?'Una imagen no se pudo leer. Probá con JPG o PNG más livianos.':'No pude leer la ficha. Probá de nuevo o cargá los datos a mano.'}b.disabled=false}
+render();
+</script></body></html>
